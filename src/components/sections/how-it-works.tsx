@@ -1,22 +1,6 @@
-const steps = [
-  {
-    range: "Day 1",
-    title: "The Audit",
-    text: "We document your stack, your team's manual workflows, and the highest-leverage processes to automate first.",
-  },
-  {
-    range: "Days 2–4",
-    title: "The Buildout",
-    text: "We build and embed the agents directly into your CRM, lifecycle tools, and reporting layer — no migrations, no rip-and-replace.",
-  },
-  {
-    range: "Day 5",
-    title: "The Launch",
-    text: "Agents go live in production. We train your team on the dashboard and hand over a system that runs itself.",
-  },
-];
+import type { RoleContent } from "@/lib/roles";
 
-export function HowItWorks() {
+export function HowItWorks({ role }: { role: RoleContent }) {
   return (
     <section className="w-full py-16 sm:py-20 border-y border-border">
       <div className="container mx-auto px-4">
@@ -30,7 +14,7 @@ export function HowItWorks() {
         </div>
 
         <div className="relative mt-12 grid gap-4 sm:gap-6 md:grid-cols-3">
-          {steps.map((step, idx) => (
+          {role.howItWorks.map((step, idx) => (
             <div
               key={step.title}
               className="relative rounded-xl border border-border bg-background p-6"

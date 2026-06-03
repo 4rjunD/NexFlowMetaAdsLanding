@@ -1,21 +1,14 @@
-import { Hero } from "@/components/ui/animated-hero";
-import { Integrations } from "@/components/sections/integrations";
-import { WhatWeBuild } from "@/components/sections/what-we-build";
-import { HowItWorks } from "@/components/sections/how-it-works";
-import { Guarantee } from "@/components/sections/guarantee";
-import { Testimonials } from "@/components/sections/testimonials";
-import { FinalCTA } from "@/components/sections/final-cta";
+import type { Metadata } from "next";
+import { LandingPage } from "@/components/landing-page";
+import { roles } from "@/lib/roles";
+
+// The root path mirrors the marketing page so existing ads pointing at the
+// bare domain keep working. New ad sets should use the named routes below.
+export const metadata: Metadata = {
+  title: roles.marketing.meta.title,
+  description: roles.marketing.meta.description,
+};
 
 export default function Home() {
-  return (
-    <main className="flex-1">
-      <Hero />
-      <Integrations />
-      <WhatWeBuild />
-      <HowItWorks />
-      <Guarantee />
-      <Testimonials />
-      <FinalCTA />
-    </main>
-  );
+  return <LandingPage role={roles.marketing} />;
 }

@@ -1,6 +1,7 @@
 import { ShieldCheck } from "lucide-react";
+import type { RoleContent } from "@/lib/roles";
 
-export function Guarantee() {
+export function Guarantee({ role }: { role: RoleContent }) {
   return (
     <section className="w-full py-16 sm:py-20">
       <div className="container mx-auto px-4">
@@ -15,11 +16,7 @@ export function Guarantee() {
             We Hit 50% Or You Don&apos;t Pay.
           </h2>
           <p className="mt-5 text-base sm:text-lg leading-relaxed text-muted-foreground">
-            If we don&apos;t cut your manual marketing-ops workload by{" "}
-            <span className="font-semibold text-foreground">50%</span> within{" "}
-            <span className="font-semibold text-foreground">60 days</span> of
-            launch, you owe us nothing. We&apos;re economically tied to your
-            outcome — written into the contract.
+            {role.guarantee.body}
           </p>
         </div>
       </div>

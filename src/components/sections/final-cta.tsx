@@ -1,8 +1,7 @@
-import { MoveRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { CALENDLY_URL } from "@/lib/constants";
+import { CTAButton } from "@/components/ui/cta-button";
+import { bookingUrl, type RoleContent } from "@/lib/roles";
 
-export function FinalCTA() {
+export function FinalCTA({ role }: { role: RoleContent }) {
   return (
     <section className="w-full py-20 sm:py-28 border-t border-border">
       <div className="container mx-auto px-4">
@@ -12,20 +11,14 @@ export function FinalCTA() {
             <span className="block">Don&apos;t Be Late.</span>
           </h2>
           <p className="mt-6 text-base sm:text-lg text-muted-foreground">
-            Stop paying $150K/yr for headcount to do tasks an embedded agent can do
-            in 3 seconds.
+            {role.finalCta.body}
           </p>
           <div className="mt-10 flex justify-center">
-            <Button asChild size="lg" className="gap-3 h-12 text-base px-6 sm:px-8">
-              <a
-                href={CALENDLY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Apply For Your Private Consultation
-                <MoveRight className="h-4 w-4" />
-              </a>
-            </Button>
+            <CTAButton
+              href={bookingUrl(role.key)}
+              label="Apply For Your Private Consultation"
+              role={role.key}
+            />
           </div>
           <p className="mt-4 text-xs text-muted-foreground">
             Limited onboarding slots each month.

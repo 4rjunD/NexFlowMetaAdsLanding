@@ -1,49 +1,7 @@
-import { Database, Mail, Settings2, Workflow } from "lucide-react";
-import { BentoGrid, type BentoItem } from "@/components/ui/bento-grid";
+import { BentoGrid } from "@/components/ui/bento-grid";
+import type { RoleContent } from "@/lib/roles";
 
-const items: BentoItem[] = [
-  {
-    title: "AI Lead Generation",
-    meta: "24/7",
-    description:
-      "Automated outreach via email, SMS, and CRM logic that books meetings while you sleep.",
-    icon: <Mail className="w-4 h-4" />,
-    status: "Core",
-    tags: ["Outbound", "Email", "CRM"],
-    colSpan: 2,
-    hasPersistentHover: true,
-  },
-  {
-    title: "Automated Fulfillment",
-    meta: "80% hands-off",
-    description:
-      "Client onboarding and service delivery automated for lean, scalable ops.",
-    icon: <Workflow className="w-4 h-4" />,
-    status: "Core",
-    tags: ["Ops", "Onboarding"],
-  },
-  {
-    title: "Proprietary B2B Database",
-    meta: "Millions of records",
-    description:
-      "Verified decision-makers in your niche, scraped and enriched by AI.",
-    icon: <Database className="w-4 h-4" />,
-    status: "Included",
-    tags: ["Data", "Enrichment"],
-  },
-  {
-    title: "Fractional COO Oversight",
-    meta: "Always on",
-    description:
-      "Professional oversight to manage the AI operations and keep the systems running.",
-    icon: <Settings2 className="w-4 h-4" />,
-    status: "Included",
-    tags: ["Oversight", "SLA"],
-    colSpan: 2,
-  },
-];
-
-export function WhatWeBuild() {
+export function WhatWeBuild({ role }: { role: RoleContent }) {
   return (
     <section className="w-full py-16 sm:py-20">
       <div className="container mx-auto px-4">
@@ -61,7 +19,7 @@ export function WhatWeBuild() {
         </div>
 
         <div className="mt-10">
-          <BentoGrid items={items} />
+          <BentoGrid items={role.whatWeBuild} />
         </div>
       </div>
     </section>
