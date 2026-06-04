@@ -17,7 +17,6 @@ export function FinalCTA({ role }: { role: RoleContent }) {
             <CTAButton
               href={bookingUrl(role.key)}
               label="Apply For Your Private Consultation"
-              role={role.key}
             />
           </div>
           <p className="mt-4 text-xs text-muted-foreground">

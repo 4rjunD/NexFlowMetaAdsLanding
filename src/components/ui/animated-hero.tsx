@@ -22,7 +22,6 @@ function Hero({ role }: { role: RoleContent }) {
             <CTAButton
               href={bookingUrl(role.key)}
               label="Book Your Private Strategy Call"
-              role={role.key}
             />
           </div>
           <p className="text-xs text-muted-foreground">

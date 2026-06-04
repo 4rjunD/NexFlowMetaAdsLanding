@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import { META_PIXEL_ID } from "@/lib/constants";
 import { Footer } from "@/components/footer";
+import { PixelLeadListener } from "@/components/pixel-lead-listener";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -44,15 +45,7 @@ export default function RootLayout({
           fbq('init', '${META_PIXEL_ID}');
           fbq('track', 'PageView');`}
         </Script>
-        <noscript>
-          <img
-            height="1"
-            width="1"
-            style={{ display: "none" }}
-            src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
-            alt=""
-          />
-        </noscript>
+        <PixelLeadListener />
         {children}
         <Footer />
       </body>
