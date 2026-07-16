@@ -1072,8 +1072,13 @@ export const roles: Record<RoleKey, RoleContent> = {
       eyebrow: "Recently Funded Founders:",
       headline: (
         <>
-          How To Scale Ops Without Spending The Raise. Replace 50% Of Your
-          Manual Operations{WORKFORCE_SAVINGS}
+          How To Replace 50% Of Your Manual Operations With An Embedded Agent
+          Workforce To Protect Your Raise And Save{" "}
+          <span className="whitespace-nowrap">$50K</span>,{" "}
+          <span className="whitespace-nowrap">$200K</span>, Or Even{" "}
+          <span className="whitespace-nowrap">$1M+/yr</span> In Headcount In
+          The Next <span className="whitespace-nowrap">5 Days</span> Or
+          Less...
         </>
       ),
     },
