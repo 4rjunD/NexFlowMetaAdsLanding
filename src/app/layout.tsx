@@ -4,7 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import { META_PIXEL_ID } from "@/lib/constants";
 import { Footer } from "@/components/footer";
-import { PixelLeadListener } from "@/components/pixel-lead-listener";
+import { PixelCtaListener } from "@/components/pixel-cta-listener";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,9 +17,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NexFlow — Embedded AI Agent Infrastructure for Tech Companies",
+  title: "NexFlow. Embedded Agent Workforces.",
   description:
-    "We build and embed AI agents into your tech company in 5 days — cutting manual tasks by 50% without adding headcount.",
+    "The NexFlow Guarantee: we hit 50% or you don't pay. 50% less manual work within 60 days of launch or you owe nothing, written into the contract.",
 };
 
 export default function RootLayout({
@@ -45,7 +45,17 @@ export default function RootLayout({
           fbq('init', '${META_PIXEL_ID}');
           fbq('track', 'PageView');`}
         </Script>
-        <PixelLeadListener />
+        <noscript>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            height="1"
+            width="1"
+            style={{ display: "none" }}
+            src={`https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1`}
+            alt=""
+          />
+        </noscript>
+        <PixelCtaListener />
         {children}
         <Footer />
       </body>

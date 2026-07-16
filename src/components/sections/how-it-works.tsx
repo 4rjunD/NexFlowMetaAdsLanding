@@ -36,6 +36,15 @@ export function HowItWorks({ role }: { role: RoleContent }) {
             </div>
           ))}
         </div>
+
+        <p className="mx-auto mt-10 max-w-2xl text-center text-base sm:text-lg text-foreground font-medium">
+          You grant access once. We build, embed, and run the agents. Your team
+          reviews output.
+        </p>
+        <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">
+          A hire costs $70K to $180K per year and takes months to ramp. First
+          agents are live in days.
+        </p>
       </div>
     </section>
   );

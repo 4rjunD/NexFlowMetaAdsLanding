@@ -1,5 +1,5 @@
-import { CTAButton } from "@/components/ui/cta-button";
-import { bookingUrl, type RoleContent } from "@/lib/roles";
+import { CTAButton, CTA_MICROCOPY } from "@/components/ui/cta-button";
+import type { RoleContent } from "@/lib/roles";
 
 export function FinalCTA({ role }: { role: RoleContent }) {
   return (
@@ -14,11 +14,15 @@ export function FinalCTA({ role }: { role: RoleContent }) {
             {role.finalCta.body}
           </p>
           <div className="mt-10 flex justify-center">
-            <CTAButton
-              href={bookingUrl(role.key)}
-              label="Apply For Your Private Consultation"
-            />
+            <CTAButton dataLoc="footer" />
           </div>
+          <p className="mt-4 text-xs text-muted-foreground">{CTA_MICROCOPY}</p>
+          <p className="mx-auto mt-6 max-w-xl text-sm text-muted-foreground">
+            Book the free audit call and leave with{" "}
+            <span className="font-semibold text-foreground">the Waste Map</span>
+            : every manual workflow priced in hours and dollars. Yours to keep
+            even if we never work together.
+          </p>
           <p className="mt-4 text-xs text-muted-foreground">
             Limited onboarding slots each month.
           </p>
